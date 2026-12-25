@@ -1,0 +1,90 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102827"><meta name="robots" content="noindex"><title>最后一道菜 · 数字寻味八桂</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;color-scheme:dark}body{margin:0;background:#0d2323;color:#fcf4de;font:15px/1.65 "Microsoft YaHei",system-ui,sans-serif;--ink:#0d2323;--accent:#eec37b;--sub:#b3c6bd;--rule:#ffffff23;--serif:"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif}
+button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}button{background:none;border:none;padding:0}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffe299;outline-offset:4px}button:hover,a:hover{color:var(--accent)}svg{width:20px;height:20px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}h1,h2,h3,p{margin:0}header,.brand,nav,.bar,.set,.time,.expand,.modes,footer,.dl{display:flex;align-items:center}header,footer,.bar{justify-content:space-between}.wrap{width:90%;max-width:1470px;margin:auto}
+header{height:78px;gap:24px}.brand{gap:13px;color:#f5d498;font:700 21px var(--serif);letter-spacing:.13em}.brand svg{width:44px;height:44px;stroke-width:1.45}nav{gap:38px;font-size:15px;color:#d7e1d8}nav a{position:relative;padding:8px 0}nav a:hover:after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:currentColor}
+#top{position:relative;isolation:isolate;min-height:480px;height:min(42.8vw,715px);background:#0b211f;overflow:hidden}#top:after{position:absolute;content:'';inset:0;pointer-events:none;z-index:-1;background:linear-gradient(90deg,#071b1bf7 0%,#0a201eee 13%,#0a201edb 21%,#0a201e79 34%,transparent 52%),linear-gradient(0deg,#06141287,transparent 18%)}
+#poster{mask-image:linear-gradient(90deg,transparent 0%,black 16%);position:absolute;z-index:-2;inset:0 0 0 auto;width:77.4%;height:100%;object-fit:cover;object-position:50% center}
+.intro{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.pin,.tiny{display:flex;gap:8px;align-items:center;color:var(--accent);font-size:14px;letter-spacing:.17em}.pin svg{width:17px}h1{display:flex;align-items:center;font:400 clamp(55px,5.2vw,96px)/1.14 "STXingkai","STKaiti","KaiTi","Kaiti SC",var(--serif);margin:21px 0 18px;letter-spacing:.025em;text-shadow:0 3px 25px #07181677}h1 i{font:600 .218em/1.12 var(--serif);display:inline-block;border:1px solid #ffc5a06e;background:#a73720;color:#ffe9bc;padding:.34em .2em .22em;border-radius:3px;writing-mode:vertical-rl;letter-spacing:.06em;transform:rotate(3deg);margin-left:.45em}
+.story{font:17px/1.95 var(--serif);color:#f2ead9;letter-spacing:.058em}.set{gap:4px;margin-top:34px;padding:4px;border:1px solid #ffffff38;background:#0a1c1cbe;border-radius:7px}.time,.modes button{padding:10px 16px;gap:8px;font-size:14px;border-radius:4px}.time svg{width:18px}.time[aria-pressed=true],.modes button[aria-pressed=true]{background:#f2d59e;color:#2e291e}.expand{position:absolute;bottom:26px;right:5%;gap:9px;font-size:13px;border:1px solid #ffffff50;padding:9px 14px;background:#0b1e1ebf;backdrop-filter:blur(10px);border-radius:4px}.expand svg{width:16px}.note{display:block;font-size:12px;letter-spacing:.1em;color:#bed0c5;margin-top:17px}
+section{scroll-margin-top:16px}.bar{margin:44px 0 19px;gap:16px}h2{display:flex;align-items:center;gap:13px;letter-spacing:.1em;font:600 26px/1.4 var(--serif)}h2:before{content:'';width:5px;height:22px;background:#d7ad69;box-shadow:4px -4px 0 -1px #d7ad695c;transform:skewY(-28deg)}.bar p,.sub,footer{color:var(--sub);font-size:13px;letter-spacing:.045em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{display:block;min-width:0;text-align:left}.photo{position:relative;overflow:hidden;display:block;aspect-ratio:1.96;border-radius:6px;background:#132c2a}.photo img,.viewer img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}.photo .old{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}.card .photo:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px #f0d3a526;border-radius:6px;transition:background .2s}.card:hover .photo:after{background:#ffe6a818}.divide{display:block;position:absolute;left:50%;top:0;height:100%;width:1px;background:#fff6df}.divide svg{width:30px;height:30px;padding:5px;background:#fff3d4;color:#212d2a;border-radius:50%;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);stroke-width:2.1}.cap{display:flex;align-items:center;justify-content:space-between;margin:13px 0 4px;font:600 20px var(--serif);letter-spacing:.055em}.cap svg{color:#e0ba7c;stroke-width:1.45}.sub{display:block}.tag{position:absolute;left:12px;top:12px;background:#0e1a1ac9;color:#f4e6c8;padding:4px 9px;letter-spacing:.07em;border-radius:3px;font:12px/1.5 system-ui}
+#details .grid{grid-template-columns:repeat(4,1fr)}#details .photo{aspect-ratio:1.34}#details .cap{font-size:18px}
+footer{border-top:1px solid var(--rule);margin:48px 0 0;padding:24px 0 35px;gap:10px;flex-wrap:wrap}.dl{gap:19px}.dl a{color:#e9c386;white-space:nowrap}
+dialog{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;border:0;padding:18px 3vw;margin:0;background:#071514fa;color:#f4eddc}dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px}dialog::backdrop{background:#071514}body:has(dialog[open]){overflow:hidden}
+.viewer{width:min(94vw,calc((100dvh - 180px)*16/9));position:relative;aspect-ratio:16/9;overflow:hidden;flex:none;background:#0b1f1e;--cut:50%}.viewer img{position:absolute;inset:0}.viewer #left{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}.viewer .divide{left:var(--cut);pointer-events:none}.viewer .divide svg{width:44px;height:44px;padding:10px}.viewer #slide{position:absolute;inset:0;appearance:none;opacity:0;cursor:ew-resize;touch-action:none;margin:0;width:100%;height:100%}.viewer:has(:focus-visible){outline:2px solid var(--accent)}.tag.r{right:12px;left:auto}.tag{pointer-events:none}.viewer .tag{font-size:14px;padding:5px 12px}#panel:not(.compare) #left,.compareOnly{display:none}.compare .compareOnly{display:block}.zoom .viewer{aspect-ratio:1.52;width:min(94vw,calc((100dvh - 185px)*1.52))}.line{display:flex;align-items:center;gap:14px;width:min(94vw,1460px);justify-content:space-between}.line b{font:600 21px var(--serif);letter-spacing:.045em}.line button{padding:8px}.line svg{width:24px;height:24px}.modes{gap:6px;justify-content:center;flex-wrap:wrap}.modes button{background:#ffffff10}.caption{font-size:14px;text-align:center;color:#c2d2c9}.viewer[hidden], [hidden]{display:none!important}
+@media(max-width:1050px){.wrap{width:92%}#top{height:47vw;min-height:400px}#poster{width:80%}h1{font-size:5.65vw}.story{font-size:15px}.time{padding:9px 11px}.set{margin-top:20px}nav{gap:22px}.grid{gap:16px}}
+@media(max-width:760px){header{height:62px;gap:8px}.wrap{width:91%}.brand{font-size:17px;letter-spacing:.035em;gap:7px}.brand svg{width:32px;height:32px}nav{gap:16px;font-size:13px}.wide{display:none}#top{height:auto;min-height:0;background:#102b2a}#poster{mask-image:none;position:relative;width:100%;height:auto;aspect-ratio:16/9}#top:after{display:none}.expand{bottom:auto;top:12px;right:12px;padding:7px 10px}.intro{height:auto;position:relative;padding:23px 0 21px}.pin{font-size:12px}.pin svg{width:15px}h1{font-size:42px;margin:7px 0 12px}.story{font-size:15px;line-height:1.7}.story br{display:block}.set{margin:16px 0 0;width:100%}.time{flex:1;justify-content:center;padding:9px 0;font-size:14px;gap:6px}.note{margin-top:11px;font-size:11px}.bar{margin:32px 0 14px;align-items:flex-end}.bar p{font-size:12px;letter-spacing:0}h2{font-size:22px;gap:10px;letter-spacing:.04em}.grid{grid-template-columns:1fr;gap:22px}.photo{aspect-ratio:2.16}.cap{font-size:18px;margin-top:10px}#details .grid{grid-template-columns:repeat(2,1fr);gap:14px}#details .cap{font-size:16px}.line b{font-size:18px}.caption{font-size:13px}.modes button{font-size:13px;padding:9px 14px}footer{margin:34px 0 0;font-size:12px}.viewer .divide svg{width:32px;height:32px;padding:7px}.viewer .tag{font-size:11px;padding:3px 7px;left:6px;top:6px}.viewer .tag.r{right:6px;left:auto}}
+@media(max-height:510px) and (orientation:landscape){dialog[open]{gap:4px;padding:0}.viewer{width:min(95vw,calc((100dvh - 54px)*16/9))}.zoom .viewer{width:min(95vw,calc((100dvh - 54px)*1.52))}.line{position:absolute;top:7px;right:10px;z-index:3;width:auto}.line b,.caption{display:none}.line button{border-radius:40px;background:#071514be}.modes button{padding:6px 12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body><svg aria-hidden="true" style="display:none"><defs>
+<symbol id="building" viewBox="0 0 48 48"><path d="M3 16Q16 16 24 6Q32 16 45 16L40 20H8ZM9 21V40H39V21M6 41H42M17 40V24H31V40M24 24V40M21 31V32M27 31V32M4 21V25M44 21V25M16 11L24 3L32 11"/><rect x="1" y="25" width="6" height="8" rx="3"/><rect x="41" y="25" width="6" height="8" rx="3"/><path d="M4 33V36M44 33V36"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="dusk" viewBox="0 0 24 24"><path d="M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 3v5M4 8l2 2m12 0 2-2M1 13h2m18 0h2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 15A9.6 9.6 0 0 1 9 3a9.6 9.6 0 1 0 12 12ZM18 2v6m-3-3h6"/></symbol>
+<symbol id="swipe" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></symbol>
+<symbol id="jump" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol></defs></svg>
+<header class="wrap"><a class="brand" href="#top"><svg><use href="#building"/></svg>数字寻味八桂</a>
+<nav aria-label="内容"><a class="wide" href="#top">南街一日</a><a href="#compare">版本对比</a><a href="#details">近看细节</a></nav></header>
+<main><section id="top"><img id="poster" alt="午后，穿过半开的朱门，能看见天井后的灶台" fetchpriority="high">
+<div class="wrap intro"><div class="pin"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>广西宾阳 · 宾州古城南街</div>
+<h1>最后一道菜<i>年味</i></h1>
+<p class="story">从街边的一篮年货，到天井里的灶火，<br>看这户人家怎样等来团圆。</p>
+<div class="set" role="group" aria-label="选择时段"><button class="time" aria-pressed="true"><svg><use href="#sun"/></svg>午后</button><button class="time" aria-pressed="false"><svg><use href="#dusk"/></svg>黄昏</button><button class="time" aria-pressed="false"><svg><use href="#moon"/></svg>除夕夜</button></div>
+<small class="note">门前细模 V4　/　Godot 实机静帧</small></div>
+<button class="expand" id="open"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>看大图</button></section>
+<div class="wrap">
+<section id="compare"><div class="bar"><h2>版本对比</h2><p>点开图片，左右拖动看变化</p></div><div class="grid" id="cards"></div></section>
+<section id="details"><div class="bar"><h2>近看细节</h2><p>选一处，放大看</p></div><div class="grid" id="pieces"></div></section>
+<footer><p>数字寻味八桂　·　场景为走访前的创作构想，民居布局与年俗细节待实地核实。</p><div class="dl"><span>原版对比页</span><a href="materials.html" target="_blank" rel="noopener">材质 ↗</a><a href="lighting.html" target="_blank" rel="noopener">光影 ↗</a></div></footer></div></main>
+<dialog id="panel" aria-labelledby="heading"><div class="line"><b id="heading"></b><button id="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+<div class="viewer" id="stage"><img id="right" draggable="false" alt=""><img class="compareOnly" id="left" draggable="false" alt=""><span id="ltag" class="compareOnly tag"></span><span id="rtag" class="compareOnly tag r"></span><span class="compareOnly divide"><svg><use href="#swipe"/></svg></span><input id="slide" class="compareOnly" type="range" min="0" max="100" step=".1" value="50" aria-label="两版的分界线"></div>
+<div class="modes" id="modes"></div><p class="caption" id="caption"></p></dialog>
+<script>
+const pics={"day": "images/day.webp", "dusk": "images/dusk.webp", "eve": "images/eve.webp", "first": "images/first.webp", "garden": "images/garden.webp", "timber": "images/timber.webp"};
+const $=id=>document.getElementById(id), icon=k=>'<svg aria-hidden="true"><use href="#'+k+'"/></svg>';
+const times=[['day','午后','树影落在青石板上。透过半开的门，能看见灶上的蒸笼。'],['dusk','黄昏','夕阳照亮门联，天井的光线慢慢转暖。'],['eve','除夕夜','门前点起灯笼，厨房的炊烟还没有散。']];
+const pairs=[
+ ['timber','garden','写实版','光影版','树影与天光','看石板路上的光斑和树下的暗部。','V2 / V3'],
+ ['first','timber','首版','写实版','材质与旧漆','留意木门的漆色、青砖的纹理和瓦片的厚度。','V1 / V2'],
+ ['garden','day','光影版','门前细模','门窗与年货','对照窗格、门额浮字和右边的提篮。','V3 / V4']
+];
+const closeups=[
+ ['门前的年货','竹篮里有甘棠大粽和印着红花的粉利。',.766,.681,4.05],
+ ['灯笼与门联','门楣下垂着灯笼，朱红门联写着一家人的新年愿望。',.692,.411,2.83],
+ ['窗下的年桔','红纸贴在陶盆上，木窗前还晾着几串辣椒。',.229,.564,2.54],
+ ['天井里的灶火','推开门，最后一道菜还在笼中蒸着。',.489,.537,3.48]
+];
+const panel=$('panel'),stage=$('stage'),right=$('right'),slider=$('slide');
+let hour=0,mode='',pos=0;
+function day(i){hour=i;$('poster').src=pics[times[i][0]];$('poster').alt=times[i][1]+'的南街民居。'+times[i][2];document.querySelectorAll('.time').forEach((b,k)=>b.setAttribute('aria-pressed',k==i))}
+function crop(img,part){const [,,x,y,scale]=part;img.style.objectFit='fill';img.style.position='absolute';img.style.width=scale*100+'%';img.style.height='auto';img.style.left=(50-x*scale*100)+'%';img.style.top='50%';img.style.transform='translateY(-'+y*100+'%)'}
+function split(v){slider.value=v;stage.style.setProperty('--cut',v+'%');$('ltag').hidden=v<17;$('rtag').hidden=v>83;slider.setAttribute('aria-valuetext',$('ltag').textContent+' '+Math.round(v)+'%');[...$('modes').children].forEach((b,k)=>b.setAttribute('aria-pressed',+v==[100,50,0][k]))}
+function show(kind,i){
+ mode=kind;pos=i;panel.className=kind;right.removeAttribute('style');$('modes').replaceChildren();
+ function button(text,k,fn){const b=document.createElement('button');b.textContent=text;b.onclick=fn;b.setAttribute('aria-pressed',k===i);$('modes').append(b)}
+ if(kind==='compare'){
+ const [x,y,a,b,title,desc]=pairs[i];$('heading').textContent=title;$('left').src=pics[x];right.src=pics[y];$('ltag').textContent=a;$('rtag').textContent=b;$('caption').textContent=desc;
+ ;[a,'拖动对比',b].forEach((t,k)=>button(t,k,()=>split([100,50,0][k])));split(50)
+ }else if(kind==='zoom'){
+ const part=closeups[i];$('heading').textContent=part[0];right.src=pics.day;crop(right,part);$('caption').textContent=part[1];closeups.forEach(([t],k)=>button(t,k,()=>show('zoom',k)))
+ }else{
+ day(i);right.src=pics[times[i][0]];$('heading').textContent='南街一日 · '+times[i][1];$('caption').textContent=times[i][2];times.forEach(([,t],k)=>button(t,k,()=>show('hours',k)))
+ }
+ right.alt=$('heading').textContent;
+ if(!panel.open)panel.showModal()
+}
+function card(el,k,title,subtitle,body,kind){
+ const b=document.createElement('button');b.className='card';b.innerHTML='<span class="photo">'+body+'</span><span class="cap">'+title+icon('jump')+'</span>'+(subtitle?'<span class="sub">'+subtitle+'</span>':'');b.onclick=()=>show(kind,k);$(el).append(b);return b}
+const pic=(k,cl='')=>'<img class="'+cl+'" loading="eager" src="'+pics[k]+'" alt="">';
+pairs.forEach(([a,b,x,y,t,d,v],k)=>card('cards',k,t,d,pic(b)+pic(a,'old')+'<span class="divide">'+icon('swipe')+'</span><span class="tag">'+v+'</span>','compare'));
+closeups.forEach((part,k)=>crop(card('pieces',k,part[0],'',pic('day'),'zoom').querySelector('img'),part));
+document.querySelectorAll('.time').forEach((b,k)=>b.onclick=()=>day(k));day(0);
+$('open').onclick=()=>show('hours',hour);$('close').onclick=()=>panel.close();panel.onclick=e=>{if(e.target===panel)panel.close()};
+slider.oninput=()=>split(+slider.value);
+function move(e){const r=stage.getBoundingClientRect();split(Math.min(100,Math.max(0,(e.clientX-r.x)/r.width*100)))}
+slider.onpointerdown=e=>{e.preventDefault();slider.setPointerCapture(e.pointerId);slider.focus();move(e)};
+slider.onpointermove=e=>{if(slider.hasPointerCapture(e.pointerId))move(e)};
+window.onkeydown=e=>{if(!panel.open||mode==='compare'||!['ArrowLeft','ArrowRight'].includes(e.key))return;const n=mode==='zoom'?4:3;show(mode,(pos+n+(e.key==='ArrowLeft'?-1:1))%n)};
+if(location.protocol==='file:'&&pics.day.startsWith('data:'))document.querySelector('.dl').hidden=true;
+</script></body></html>

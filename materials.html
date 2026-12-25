@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>最后一道菜 · 宾州南街门前</title>
+<style>
+:root{--night:#122023;--wet:#203033;--jade:#aac2bb;--amber:#e4b979;--rice:#f4eddd;--lacquer:#a73e29;--line:#415353;--song:"STKaiti","KaiTi","FangSong",serif;--ui:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;--aux:Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--rice);background:var(--night);font:14px var(--ui);display:grid;place-items:center;min-height:100vh;min-height:100svh}
+main{width:min(calc(100vw - 6vw),calc((100svh - 150px)*16/9),2048px);min-width:min(94vw,560px);margin-inline:auto}
+header,footer,.identity,.caption,.modes,.tools,.mode,.action,.places{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{padding:3px 0 15px;gap:16px}
+.identity{gap:12px}
+.mark{display:grid;place-items:center;font-size:25px;line-height:1;background:var(--lacquer);font-family:var(--song);width:33px;height:34px;color:var(--rice);outline:1px solid #da916a;outline-offset:-4px;border-radius:3px 4px 2px 5px;transform:rotate(-2.7deg)}
+h1{font-family:var(--song);font-size:clamp(25px,2.6vw,39px);letter-spacing:.084em;line-height:1.12;margin:0;font-weight:500}
+.caption{gap:16px;letter-spacing:.08em;font-size:13px;color:var(--jade)}
+.caption span:first-child{color:var(--rice)}
+.numbers{font:13px var(--aux);letter-spacing:.01em}
+.evidence{white-space:nowrap;padding-left:15px;border-left:1px solid var(--line)}
+section{--share:50%;position:relative;isolation:isolate;background:var(--wet);aspect-ratio:16/9;cursor:ew-resize;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden}
+section:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;pointer-events:none}
+#first{clip-path:inset(0 calc(100% - var(--share)) 0 0)}
+.handle{position:absolute;left:var(--share);top:0;bottom:0;width:2px;transform:translateX(-1px);background:linear-gradient(var(--rice) calc(50% - 18px),transparent calc(50% - 18px) calc(50% + 18px),var(--rice) calc(50% + 18px));box-shadow:0 0 4px #1f0e0d54;pointer-events:none}
+.ring{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:52px;filter:drop-shadow(0 2px 4px #17100d9b)}
+section[data-edge="yes"] .handle{display:none}
+.tag{position:absolute;top:16px;left:17px;display:flex;align-items:center;gap:7px;color:var(--rice);font-size:13px;letter-spacing:.09em;background:#101c1fde;padding:7px 12px;border-left:2px solid var(--jade);pointer-events:none}
+.tag.right{left:auto;right:17px;border-left:0;border-right:2px solid var(--amber)}
+.tag[hidden]{display:none}
+footer{min-height:67px;gap:14px;flex-wrap:wrap}
+button,a{font:inherit;color:inherit;cursor:pointer;letter-spacing:.04em;background:none;border:none;text-decoration:none;padding:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+.modes{gap:26px}
+.mode{position:relative;min-height:46px;gap:8px;white-space:nowrap;color:var(--jade)}
+.mode[aria-pressed=true]{color:var(--amber)}
+.mode[aria-pressed=true]::after{content:"";height:2px;position:absolute;bottom:0;left:0;right:0;background:var(--amber)}
+.mode:hover,.action:hover{color:var(--rice)}
+.mode svg,.action svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.action{color:var(--jade);gap:7px;min-height:42px;font-size:13px;white-space:nowrap}
+.tools{gap:23px}
+.hint{font-size:12px;color:var(--jade);text-align:center;letter-spacing:.036em}
+kbd{font:13px var(--aux);padding-inline:2px;color:var(--rice)}
+#notice{display:none}
+#notice.visible{display:block;max-width:90vw;line-height:1.7;text-align:center}
+main:fullscreen{width:100vw;height:100svh;max-width:none;max-height:none;min-width:0;display:flex;align-items:center;justify-content:center;background:#0b1113}
+main:fullscreen section{width:min(100vw,177.7778svh)}
+main:fullscreen header{display:none}
+main:fullscreen footer{position:absolute;bottom:0;width:auto;min-height:52px;padding:0 23px;background:#122023ec;opacity:0;transition:opacity .17s}
+main:fullscreen .hint{display:none}
+main:fullscreen footer:hover,main:fullscreen footer:focus-within,main:fullscreen[data-ui=show] footer{opacity:1}
+@media(max-width:980px){.hint{display:none}.caption{gap:10px}.evidence{padding-left:10px}.modes,.tools{gap:15px}}
+@media(max-width:680px){main{width:100%;min-width:0}header,footer{padding:0 14px 16px}.identity{gap:8px}.mark{width:26px;height:28px;font-size:19px}.caption{align-items:flex-end;flex-direction:column;gap:5px;font-size:12px}.evidence{border:none;padding:0}.numbers{display:none}.mode{font-size:13px;gap:5px}.action span{display:none}.tools{gap:17px}.action{min-width:24px;justify-content:center}.action svg{width:20px;height:20px}.modes{gap:17px}.tag{font-size:11px;letter-spacing:.02em;top:8px;left:8px;padding:4px 7px}.tag.right{right:8px}.ring{width:37px;height:41px}footer{padding-top:8px;gap:5px}.hint{display:block;order:3;flex:0 0 100%;text-align:left;padding:9px 0 0}.hint span{display:none}main:fullscreen footer{padding:0 12px}}
+@media(max-width:360px){.mode svg{display:none}.modes{gap:13px}.identity{gap:5px}.mark{font-size:17px}h1{font-size:21px}.caption{font-size:11px}header{gap:5px}}
+@media(max-height:490px) and (orientation:landscape){main:not(:fullscreen){width:min(100vw,calc((100svh - 45px)*16/9));min-width:0}main:not(:fullscreen) header{display:none}footer{min-height:44px;padding:0 7px}.hint{display:none}.mode{min-height:42px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<main id="viewer">
+<header><div class="identity"><span class="mark" aria-hidden="true">桂</span><h1>最后一道菜</h1></div>
+<div class="caption"><span>宾州南街 · 午后</span><span class="evidence">Godot 4 实机</span><span class="numbers">2560 × 1440</span></div></header>
+<section id="scene" role="slider" tabindex="0" aria-label="第一版在左，写实版在右。拖动以比较" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-describedby="hint">
+<img id="second" alt="写实版，青砖灰瓦和朱红门扇，午后的树影落在青石路上" draggable="false" src="images/timber.webp">
+<img id="first" alt="第一版，同一户人家的午后" draggable="false" src="images/first.webp">
+<div class="handle" aria-hidden="true"><svg viewBox="0 0 48 52" class="ring">
+<path d="M19 11V6L24 2l5 4v5" fill="#663d23" stroke="#f4deae" stroke-width="1.4"/><circle cx="24" cy="28" r="20" fill="#17282a" stroke="#fae6bd" stroke-width="2.7"/>
+<circle cx="24" cy="28" r="16.5" stroke="#c19254" fill="none"/><path d="M19 23l-5 5 5 5m10-10 5 5-5 5" stroke="#fff4d7" fill="none" stroke-width="2.15" stroke-linejoin="round" stroke-linecap="round"/>
+</svg></div>
+<div class="tag" id="left">第一版</div><div class="tag right" id="right">写实版</div></section>
+<footer>
+<div role="group" aria-label="查看版本" class="modes">
+<button class="mode" data-share="100" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="1"/><path d="M3 4h7v12H3z" fill="currentColor" stroke="none"/></svg>第一版</button>
+<button class="mode" data-share="50" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4H2v12h5m6-12h5v12h-5M10 1v18"/></svg>对比</button>
+<button class="mode" data-share="0" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="1"/><path d="M10 4h7v12h-7z" fill="currentColor" stroke="none"/></svg>写实版</button>
+</div>
+<div class="hint" id="hint">左右拖动画面<span>　·　按 <kbd>空格</kbd> 切换版本</span></div>
+<div class="tools">
+<a class="action" id="save" download="最后一道菜-门前午后-写实版.webp" title="保存写实版 WebP" aria-label="保存写实版 WebP"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg><span>保存新版</span></a>
+<button class="action" id="full" title="全屏" aria-label="全屏"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4m6 0h4v4m0 6v4h-4m-6 0H3v-4"/></svg><span>全屏</span></button>
+</div></footer>
+<div id="notice" role="status"></div>
+</main>
+<script>
+(()=>{
+const get=id=>document.getElementById(id),main=get('viewer'),scene=get('scene'),full=get('full');
+const modes=Array.from(document.querySelectorAll('button.mode'));
+let x=50, active=null, timer;
+function place(p){
+  x=Math.min(100,Math.max(0,Number(p)));
+  const rounded=Math.round(x);
+  scene.style.setProperty('--share',x+'%');
+  scene.setAttribute('aria-valuenow',rounded);
+  scene.setAttribute('aria-valuetext',x===0?'只看写实版':x===100?'只看第一版':'左侧第一版占'+rounded+'%，右侧写实版占'+(100-rounded)+'%');
+  scene.dataset.edge=x===0||x===100?'yes':'no';
+  get('left').hidden=x<20;
+  get('right').hidden=x>80;
+  for(const b of modes)b.setAttribute('aria-pressed',Number(b.dataset.share)===(x===0||x===100?x:50));
+}
+for(const b of modes)b.onclick=()=>{place(b.dataset.share);scene.focus({preventScroll:true});};
+function slide(ev){
+  const r=scene.getBoundingClientRect();
+  const at=100*(ev.clientX-r.left)/r.width;
+  place(at<=1?0:at>=99?100:at);
+}
+scene.onpointerdown=ev=>{
+  if(!ev.isPrimary||ev.button!==0)return;
+  active=ev.pointerId;
+  scene.setPointerCapture(ev.pointerId);
+  scene.focus({preventScroll:true});slide(ev);
+};
+scene.onpointermove=ev=>{if(active===ev.pointerId)slide(ev)};
+scene.onpointerup=ev=>{if(ev.pointerId===active)slide(ev);active=null};
+scene.onpointercancel=scene.onlostpointercapture=()=>{active=null};
+function showUI(){
+ if(!document.fullscreenElement)return;
+ main.dataset.ui='show';
+ clearTimeout(timer);
+ timer=setTimeout(()=>main.dataset.ui='hide',1850);
+}
+main.addEventListener('pointermove',showUI);
+main.addEventListener('pointerdown',showUI);
+function warn(t){const n=get('notice');n.textContent=t;n.classList.add('visible')}
+async function toggleFull(){
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await main.requestFullscreen()}
+ catch(e){warn('当前浏览器未开启全屏。可以将窗口最大化查看。')}
+}
+if(!document.fullscreenEnabled)full.style.display='none';
+full.onclick=toggleFull;
+document.addEventListener('fullscreenchange',()=>{
+  const label=document.fullscreenElement?'退出全屏':'全屏';
+  full.title=label;full.setAttribute('aria-label',label);full.querySelector('span').textContent=label;
+  scene.focus({preventScroll:true});showUI();
+});
+document.addEventListener('keydown',ev=>{
+  if(ev.ctrlKey||ev.altKey||ev.metaKey)return;
+  const delta=ev.shiftKey?10:2;
+  if(ev.code==='Space'&&!ev.target.closest('a,button')){if(!ev.repeat)place(x<=50?100:0)}
+  else if(['ArrowLeft','ArrowDown'].includes(ev.key))place(x-delta);
+  else if(['ArrowRight','ArrowUp'].includes(ev.key))place(x+delta);
+  else if(ev.key==='Home'||ev.key==='3')place(0);
+  else if(ev.key==='End'||ev.key==='1')place(100);
+  else if(ev.key==='2')place(50);
+  else if(ev.code==='KeyF'){if(!ev.repeat)toggleFull()}
+  else return;
+  ev.preventDefault();
+});
+get('save').href=get('second').src;
+Promise.all([get('first').decode(),get('second').decode()]).catch(()=>warn('图片加载失败，请用 Edge 或 Chrome 打开原始文件。'));
+place(50);
+})();
+</script></body></html>
