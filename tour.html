@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102827"><meta name="robots" content="noindex">
+<link rel="icon" href="data:,"><title>南街门前 · 最后一道菜 · 3D 漫游</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;overflow:hidden;background:#0b2221;color:#fff6e2;font:14px/1.6 "Microsoft YaHei",system-ui,sans-serif;user-select:none;touch-action:none;--panel:#0a201fed;--gold:#f3d39b;--line:1px solid #ffffff30;--x:max(24px,env(safe-area-inset-left));--top:max(20px,env(safe-area-inset-top));--bottom:max(21px,env(safe-area-inset-bottom))}
+[hidden]{display:none!important}canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}button,a{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:inherit;text-decoration:none;font:inherit;outline-offset:3px;white-space:nowrap;background:none;border:0;border-radius:5px;padding:9px 15px;cursor:pointer;touch-action:manipulation}button:hover,a:hover{background:#ffffff1a}button[aria-pressed=true],.primary{background:var(--gold);color:#2a281c}.primary:hover{background:#ffe4b4}svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.panel{background:var(--panel);border:var(--line);box-shadow:0 4px 18px #00100e24;border-radius:9px;display:flex;align-items:center;padding:4px;gap:3px}
+header,footer{display:flex;position:fixed;left:var(--x);right:var(--x);align-items:center;justify-content:space-between;gap:8px;pointer-events:none}header{top:var(--top)}footer{bottom:var(--bottom)}header>*,footer>*{pointer-events:auto}
+#back{font:600 17px "Songti SC",SimSun,serif;padding:13px 16px;gap:9px;color:var(--gold);letter-spacing:.09em}
+.center{position:absolute;left:50%;transform:translateX(-50%)}#modes button{padding:9px 20px}#tools button{padding:10px}#tools svg{width:19px;height:19px}#hour button{padding:9px 13px}
+#hint{position:fixed;bottom:calc(var(--bottom) + 8px);background:#0c1d19cc;font-size:13px;letter-spacing:.04em;border-radius:25px;padding:7px 18px;text-align:center;pointer-events:none;white-space:nowrap;transition:opacity .4s}
+#route{min-width:min(430px,92vw);padding:6px 10px;gap:6px}#route button{padding:8px 10px}#seek{min-width:40px;flex:1;accent-color:var(--gold);touch-action:none;cursor:pointer}#place{white-space:nowrap;color:var(--gold);font-family:serif;letter-spacing:.08em}
+dialog{background:var(--panel);color:inherit;border:var(--line);border-radius:14px;padding:20px 26px;width:min(410px,93vw);max-height:90dvh;touch-action:pan-y}dialog::backdrop{background:#03121166}h1,h2{font:600 25px/1.5 "Songti SC",SimSun,serif;letter-spacing:.08em;margin:0 0 12px;color:var(--gold)}dialog button{width:100%}dialog p{margin:8px 0 18px}dialog small,dialog a{color:#b6ccc1;font-size:12px;padding:0}
+#cover{position:fixed;inset:0;display:grid;place-items:center;text-align:center;background:#102827 center/cover}#cover section{padding:24px;max-width:min(480px,97vw)}#cover p{font-size:13px;letter-spacing:.09em}progress{width:min(74vw,320px);height:5px;accent-color:var(--gold);display:block;margin:20px auto 14px}
+#stick,#lift{display:none}#stick{position:fixed;left:calc(var(--x) + 12px);bottom:calc(var(--bottom) + 76px);width:106px;height:106px;border-radius:100%;border:1px solid #fff8;background:#0c181953;touch-action:none}
+#stick i{position:absolute;inset:29%;border-radius:100%;background:#fff4dcd6;box-shadow:0 1px 10px #03121140;pointer-events:none}#lift{position:fixed;right:var(--x);bottom:calc(var(--bottom) + 75px);flex-direction:column;background:#0a201faf}#lift button{padding:12px;touch-action:none}
+@media(pointer:coarse),(max-width:720px){body{--x:max(12px,env(safe-area-inset-left));--top:max(12px,env(safe-area-inset-top));--bottom:max(14px,env(safe-area-inset-bottom))}body:not(.show) #stick,body:not(.show) #lift{display:flex}#hint{bottom:calc(var(--bottom) + 205px);font-size:12px}.show #hint{display:none}#back span{display:none}#back{padding:12px}#modes button,#hour button,#actions button{font-size:13px;padding:8px 10px}#modes button svg{display:none}#tools button{padding:9px 7px}.show #route{min-width:0;width:min(420px,92vw)}}
+@media(max-width:960px){.show #hour{position:fixed;bottom:calc(var(--bottom) + 60px);left:50%;transform:translateX(-50%)}.show #route{position:fixed;bottom:var(--bottom)}}
+@media(max-width:600px){#modes{position:static;transform:none}#tools button{padding:9px 6px}#route{gap:4px}#route button{padding:7px 6px}#back{padding:11px}#modes button{padding:8px 9px}}
+@media(max-width:365px){#tools #full{display:none}#actions button,#hour button{padding:8px 7px}}
+@media(max-height:500px){#hint{display:none}#stick{width:88px;height:88px}#lift button{padding:9px}.show #hour{transform:none;left:var(--x);bottom:var(--bottom)}.show #route{transform:none;left:auto;right:var(--x);width:calc(100vw - 235px);max-width:400px}}
+</style></head>
+<body><canvas id="world" aria-label="宾州南街门前 3D 场景"></canvas>
+<header><a class="panel" id="back" href="./" aria-label="返回图集"><svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></svg><span>南街门前</span></a>
+<div id="modes" class="panel center"><button id="free"><svg viewBox="0 0 24 24"><path d="M3 10 21 3l-7 18-3-8Z"/></svg>自由视角</button><button id="show"><svg viewBox="0 0 24 24"><path d="M6 3v18l14-9Z"/></svg>自动展示</button></div>
+<div id="tools" class="panel"><button id="reset" title="回到门口 (R)" aria-label="回到门口"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg></button><button id="help" title="操作说明 (H)" aria-label="操作说明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2c-1 1-2 1-2 3m0 3v.2"/></svg></button><button id="full" title="切换全屏" aria-label="切换全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg></button></div></header>
+<div id="hint" class="center" role="status"></div>
+<div id="stick" aria-label="移动摇杆"><i></i></div><div id="lift" class="panel"><button id="up" aria-label="上升"><svg viewBox="0 0 24 24"><path d="m5 14 7-7 7 7"/></svg></button><button id="down" aria-label="下降"><svg viewBox="0 0 24 24"><path d="m5 10 7 7 7-7"/></svg></button></div>
+<footer><div class="panel" id="hour"><button>午后</button><button>黄昏</button><button>除夕夜</button></div>
+<div class="panel center" id="route" hidden><button id="play" class="primary">暂停</button><span id="place">南街门前</span><input type="range" id="seek" aria-label="展示进度" min="0" max="28" step=".01" value="0"><button id="take">接管视角</button></div>
+<div class="panel" id="actions"><button id="gate">推开门</button><button id="go">到灶前</button></div></footer>
+<dialog id="guide"><h2>漫游南街</h2><p>拖动画面环顾，滚轮前进或后退。用 WASD 移动，Q 上升，Z 下降，按住 Shift 加速。手机用左侧摇杆移动，右侧箭头升降。</p><p>E 开合院门，1 / 2 / 3 切换光影，R 回门口。F 切换自动展示，空格暂停或继续，随时可拖动画面接管视角。</p><p><a style="color:var(--gold);font-size:14px" href="https://github.com/Rose-MYS/Guangxi-Heritage-Gallery/releases/download/gate-v4/V4-Portable.glb" download="V4-Portable.glb">↓ 下载通用模型 · GLB · 117 MB</a><br><small>可选，在线漫游无需下载此文件。</small></p><p><small>自由相机可以穿墙，走远了点右上角复位。这里是走访前的 V4 创作场景，网页光影与 Godot 实机略有差别。 <a href="scene/credits.txt" target="_blank" rel="noopener">素材与许可 ↗</a></small></p><button class="primary">继续观看</button></dialog>
+<div id="cover"><section><h1>最后一道菜</h1>宾州古城 · 南街门前<progress id="bar" max="100" value="0"></progress><p id="state" role="status">正在准备三维场景…</p><a href="./">返回图集</a><button id="retry" class="primary" hidden onclick="location.reload()">重新加载</button></section></div>
+<script>
+const query=new URLSearchParams(location.search),hour=Math.max(0,Math.min(2,parseInt(query.get('time'))||0));
+document.querySelector('#cover').style.backgroundImage='linear-gradient(#031b1bc9,#031b1bee),url(images/'+['day','dusk','eve'][hour]+'.webp)';
+function fail(m){document.querySelector('#state').textContent=m;document.querySelector('#retry').hidden=false;document.querySelector('#bar').hidden=true;document.querySelector('#cover').hidden=false}
+</script>
+<script type="module" src="tour-v4.js" onerror="fail('程序加载失败，请检查网络后重试。')"></script>
+</body></html>
